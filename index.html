@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UO Outlands on Linux via Steam &amp; Proton: Install Guide</title>
+<meta name="description" content="Step-by-step guide to installing and running Ultima Online Outlands on Linux (Linux Mint, SteamOS / Steam Deck / Steam Machine) using Steam and Proton.">
+<meta property="og:title" content="UO Outlands on Linux via Steam & Proton">
+<meta property="og:description" content="A beginner-friendly, step-by-step install guide. Tested on Linux Mint and SteamOS.">
+<meta property="og:image" content="img/00-hero.webp">
+<style>
+  :root{
+    --bg:#14110e; --bg2:#1d1914; --card:#231e18; --card-edge:#3a3027;
+    --text:#e8dfd0; --muted:#a89b88; --gold:#e6b04a; --gold-soft:#c9953a;
+    --ember:#d9622b; --code:#0f0d0b; --ok:#7fb069; --warn:#e0a03a; --danger:#e0603a;
+    --radius:12px;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Ubuntu,Cantarell,"Noto Sans",sans-serif;
+    --mono:ui-monospace,"DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; background:#14110e}
+  body{
+    margin:0; color:var(--text); font:17px/1.65 var(--sans);
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(217,98,43,.16), transparent 70%),
+      linear-gradient(var(--bg), var(--bg2));
+    background-repeat:no-repeat; min-height:100vh;
+  }
+  a{color:var(--gold)} a:hover{color:#ffd27a}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px}
+
+  /* Header */
+  header{padding:56px 0 24px; text-align:center}
+  .kicker{font:600 13px/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--ember)}
+  h1{font:700 clamp(32px,6vw,52px)/1.1 var(--serif); margin:14px 0 12px; color:var(--gold);
+     text-shadow:0 2px 0 #000, 0 0 30px rgba(230,176,74,.25)}
+  .lede{color:var(--muted); max-width:640px; margin:0 auto; font-size:18px}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:22px 0 0}
+  .badge{font:600 13px/1 var(--sans); padding:8px 12px; border-radius:999px;
+         background:rgba(230,176,74,.1); border:1px solid rgba(230,176,74,.35); color:var(--gold)}
+  .hero{margin:36px 0 0}
+
+  /* Figures */
+  figure{margin:20px 0 6px}
+  figure img{display:block; max-width:100%; height:auto; margin:0 auto; border-radius:8px;
+             border:1px solid var(--card-edge); box-shadow:0 10px 30px rgba(0,0,0,.45); cursor:zoom-in}
+  figure.small img{max-width:min(300px,100%)}
+  figure.medium img{max-width:min(560px,100%)}
+  figcaption{text-align:center; color:var(--muted); font-size:14px; margin-top:10px}
+
+  /* Sections & steps */
+  h2{font:700 28px/1.2 var(--serif); color:var(--gold); margin:56px 0 16px;
+     padding-bottom:10px; border-bottom:1px solid var(--card-edge)}
+  h3{font:700 21px/1.3 var(--serif); margin:0 0 8px; color:#f3e7d2}
+  .toc{background:var(--card); border:1px solid var(--card-edge); border-radius:var(--radius); padding:18px 24px; margin-top:32px}
+  .toc strong{font-family:var(--serif); color:var(--gold); font-size:18px}
+  .toc ol{margin:8px 0 0; padding-left:22px; columns:2; column-gap:32px}
+  .toc li{margin:2px 0; break-inside:avoid}
+  @media (max-width:640px){ .toc ol{columns:1} }
+
+  .step{position:relative; background:var(--card); border:1px solid var(--card-edge);
+        border-radius:var(--radius); padding:24px 24px 20px 84px; margin:18px 0;
+        scroll-margin-top:20px}
+  .num{position:absolute; left:22px; top:22px; width:44px; height:44px; border-radius:50%;
+       display:grid; place-items:center; font:700 20px/1 var(--serif); color:#1a140d;
+       background:radial-gradient(circle at 35% 30%, #ffd98a, var(--gold-soft));
+       box-shadow:0 0 0 3px rgba(230,176,74,.18), 0 4px 10px rgba(0,0,0,.5)}
+  .step p{margin:0 0 12px} .step p:last-child{margin-bottom:0}
+  .step ul{margin:6px 0 12px; padding-left:20px}
+  @media (max-width:640px){
+    .step{padding:76px 18px 18px}
+    .num{left:18px; top:18px}
+  }
+
+  /* Callouts */
+  .note,.warn,.stop,.tip{border-radius:10px; padding:14px 16px 14px 48px; margin:14px 0; position:relative; font-size:16px}
+  .note::before,.warn::before,.stop::before,.tip::before{position:absolute; left:16px; top:13px; font-size:18px}
+  .tip{background:rgba(127,176,105,.09); border:1px solid rgba(127,176,105,.35)} .tip::before{content:"💡"}
+  .note{background:rgba(120,150,200,.08); border:1px solid rgba(120,150,200,.3)} .note::before{content:"ℹ️"}
+  .warn{background:rgba(224,160,58,.09); border:1px solid rgba(224,160,58,.4)} .warn::before{content:"⚠️"}
+  .stop{background:rgba(224,96,58,.12); border:1px solid rgba(224,96,58,.55)} .stop::before{content:"✋"}
+  .stop strong:first-child{color:#ff9a72}
+
+  /* Code */
+  code{font:15px/1.4 var(--mono); background:rgba(0,0,0,.35); border:1px solid #2e261f; padding:1px 6px; border-radius:5px; color:#f1d49a; word-break:break-word}
+  .codebox{position:relative; margin:12px 0}
+  .codebox pre{margin:0; background:var(--code); border:1px solid #2e261f; border-radius:8px;
+               padding:14px 86px 14px 16px; overflow-x:auto; font:14.5px/1.5 var(--mono); color:#f1d49a; white-space:pre-wrap; word-break:break-all}
+  .codebox .label{display:block; font:600 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .copy{position:absolute; right:8px; bottom:8px; font:600 13px/1 var(--sans); padding:8px 10px; border-radius:6px;
+        border:1px solid #4a3d30; background:#2a221b; color:var(--text); cursor:pointer}
+  .copy:hover{border-color:var(--gold); color:var(--gold)}
+  .copy.done{color:var(--ok); border-color:var(--ok)}
+  kbd{font:600 13px/1 var(--sans); padding:3px 7px; border-radius:5px; background:#2d261f; border:1px solid #4a3d30; border-bottom-width:2px}
+  mark{background:rgba(230,176,74,.25); color:#ffe2a3; padding:0 3px; border-radius:3px}
+
+  /* Paths table */
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:15px}
+  th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--card-edge); vertical-align:top}
+  th{color:var(--gold); font-family:var(--serif); font-size:16px}
+  td code{font-size:13.5px}
+  @media (max-width:640px){
+    table,thead,tbody,tr,th,td{display:block} thead{display:none}
+    tr{padding:8px 0; border-bottom:1px solid var(--card-edge)} td{border:0; padding:4px 0}
+    td:first-child{font-weight:700; color:var(--gold)}
+  }
+
+  /* Steam "Shortcut" panel mock */
+  .steam-mock{background:#1b2028; border:1px solid #2c333e; border-radius:8px; padding:18px 20px; margin:14px 0;
+              font:14px/1.4 "Motiva Sans",Arial,sans-serif; color:#dcdedf; box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .steam-mock .t{font-size:22px; font-weight:700; margin-bottom:14px; color:#fff}
+  .steam-mock .lbl{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8b929a; margin:12px 0 5px}
+  .steam-mock .row{display:flex; gap:8px; align-items:stretch}
+  .steam-mock .field{flex:1; background:#32363d; border-radius:3px; padding:8px 10px; font:13px/1.35 var(--mono); color:#fff; word-break:break-all}
+  .steam-mock .field.hl{outline:2px solid #ffb02e; outline-offset:1px}
+  .steam-mock .btn{background:#3d4450; border-radius:3px; padding:8px 14px; color:#fff; display:grid; place-items:center; white-space:nowrap}
+  .steam-mock .q{color:#ffb02e; font-weight:700}
+  .mock-cap{text-align:center; color:var(--muted); font-size:14px; margin-top:-4px}
+
+  details{background:var(--card); border:1px solid var(--card-edge); border-radius:10px; padding:14px 18px; margin:10px 0}
+  summary{cursor:pointer; font-weight:600; color:#f3e7d2}
+  details[open] summary{margin-bottom:8px; color:var(--gold)}
+
+  footer{margin:64px 0 0; padding:28px 0 48px; border-top:1px solid var(--card-edge); color:var(--muted); font-size:14px; text-align:center}
+
+  /* Lightbox */
+  #lb{position:fixed; inset:0; background:rgba(5,4,3,.92); display:none; align-items:center; justify-content:center; padding:24px; z-index:50; cursor:zoom-out}
+  #lb.open{display:flex}
+  #lb img{max-width:100%; max-height:100%; border-radius:6px; box-shadow:0 20px 60px #000}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker">Ultima Online · Outlands · Linux</div>
+  <h1>Playing UO Outlands on Linux</h1>
+  <p class="lede">A beginner-friendly, step-by-step guide to installing the Outlands launcher through Steam and Proton, no Wine tinkering required.</p>
+  <div class="badges">
+    <span class="badge">✔ Linux Mint</span>
+    <span class="badge">✔ SteamOS (Steam Machine / Steam Deck)</span>
+    <span class="badge">⏱ About 15 minutes</span>
+    <span class="badge">Proton 11.0-3</span>
+  </div>
+  <figure class="hero">
+    <img src="img/00-hero.webp" alt="The Outlands launcher, Razor Outlands Edition and the game client login screen all running on Linux" width="1660" height="992">
+    <figcaption>The end result: launcher, Razor and the game client all running on Linux Mint.</figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="Contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#s1">Download the launcher</a></li>
+      <li><a href="#s2">Add it to Steam</a></li>
+      <li><a href="#s4">Force Proton 11.0-3</a></li>
+      <li><a href="#s6">Run the installer</a></li>
+      <li><a href="#s8">Find the installed game</a></li>
+      <li><a href="#s10">Point Steam at the game</a></li>
+      <li><a href="#done">Done! Multi-client</a></li>
+      <li><a href="#bonus">Bonus: Steam artwork</a></li>
+      <li><a href="#trouble">Troubleshooting</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ BEFORE ============ -->
+  <h2 id="before">Before you start</h2>
+  <p>The idea is simple: we let <strong>Steam</strong> run the Windows launcher through <strong>Proton</strong> (Valve's built-in compatibility layer). Steam creates a small "fake Windows" folder for the game (called a <em>prefix</em>), installs Outlands into it, and from then on launches it with one click.</p>
+  <ul>
+    <li><strong>Steam must be installed.</strong> On Linux Mint, install it from the <em>Software Manager</em>, log in once, and let it update. SteamOS already has it.</li>
+    <li>You don't need to own any Steam game. Outlands is added as a <em>non-Steam game</em>.</li>
+  </ul>
+  <div class="note">On <strong>SteamOS</strong>, do everything in <strong>Desktop Mode</strong> (press the Steam button → <em>Power</em> → <em>Switch to Desktop</em>). Once it's set up, the game shows up in Game Mode too.</div>
+
+  <!-- ============ STEP 1 ============ -->
+  <h2>Part 1: Get the launcher into Steam</h2>
+
+  <section class="step" id="s1">
+    <div class="num">1</div>
+    <h3>Download the Outlands launcher</h3>
+    <p>Get it from the official site: <a href="https://patch.uooutlands.com/download">patch.uooutlands.com/download</a> (or the <em>Download</em> button on <a href="https://uooutlands.com/connecting/">uooutlands.com/connecting</a>). It will land in your <code>Downloads</code> folder.</p>
+    <div class="tip">You can ignore the red <em>"Run as Administrator"</em> and antivirus notes on that page. They only apply to Windows.</div>
+    <figure class="medium">
+      <img src="img/01-download.webp" alt="The Installing Outlands page on uooutlands.com with the Download button highlighted" width="901" height="750" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="num">2</div>
+    <h3>Add it to Steam as a non-Steam game</h3>
+    <p>Open Steam and go to <strong>Library</strong>. In the bottom-left corner click <strong>+ Add a Game</strong>, then choose <strong>Add a Non-Steam Game…</strong></p>
+    <figure class="medium">
+      <img src="img/02-add-non-steam.webp" alt="Steam Library with the Add a Non-Steam Game menu item highlighted at the bottom left" width="882" height="835" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="num">3</div>
+    <h3>Browse to the installer</h3>
+    <p>In the window that opens, click <strong>Browse…</strong>, go to your <code>Downloads</code> folder and select the Outlands installer you just downloaded. Then click <strong>Add Selected Programs</strong>.</p>
+    <div class="tip">Don't see the file? At the bottom of the file picker, change the file-type filter to <strong>All Files</strong>.</div>
+    <figure class="medium">
+      <img src="img/03-browse.webp" alt="Steam's Add Non-Steam Game dialog with the Browse button highlighted" width="700" height="650" loading="lazy">
+    </figure>
+    <div class="stop"><strong>Do NOT press Play yet!</strong> Proton has to be switched on first (next step). Otherwise Steam tries to run a Windows program directly and nothing happens.</div>
+  </section>
+
+  <!-- ============ STEP 4-5 ============ -->
+  <section class="step" id="s4">
+    <div class="num">4</div>
+    <h3>Open the new entry's Properties</h3>
+    <p>The game now appears in your library (named after the installer file). <strong>Right-click</strong> it and choose <strong>Properties…</strong></p>
+    <figure class="small">
+      <img src="img/05-properties.webp" alt="Right-click menu on the UO Outlands entry with Properties highlighted" width="289" height="275" loading="lazy">
+    </figure>
+    <div class="tip">While you're in Properties, you can rename the entry to <strong>UO Outlands</strong> in the name field on the <em>Shortcut</em> tab.</div>
+  </section>
+
+  <section class="step" id="s5">
+    <div class="num">5</div>
+    <h3>Force Proton 11.0-3</h3>
+    <p>Go to the <strong>Compatibility</strong> tab and choose <strong>Proton 11.0-3</strong> from the drop-down.</p>
+    <figure class="medium">
+      <img src="img/06-compatibility.webp" alt="Steam Properties, Compatibility tab, with Proton 11.0-3 selected" width="835" height="598" loading="lazy">
+    </figure>
+    <div class="note">11.0-3 was the newest version when this guide was written and has run for <strong>200+ hours without a single crash</strong>. A newer Proton will probably work too, but 11.0-3 is the tested one.</div>
+  </section>
+
+  <!-- ============ STEP 6-7 ============ -->
+  <h2>Part 2: Install the game</h2>
+
+  <section class="step" id="s6">
+    <div class="num">6</div>
+    <h3>Press Play and install normally</h3>
+    <p>Now click <strong>Play</strong> in Steam. The Outlands launcher should open just like on Windows. Install the game and <strong>keep the default install folder</strong>.</p>
+    <p>The <code>C:\Program Files (x86)\…</code> path it shows is not a real Windows drive. It lives inside Steam's prefix folder, which is exactly what we want.</p>
+    <figure class="medium">
+      <img src="img/07-launcher.webp" alt="The Outlands launcher running under Proton, showing the Play Now button" width="599" height="454" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="step" id="s7">
+    <div class="num">7</div>
+    <h3>Why we're not done yet</h3>
+    <p>Once the install finishes you <em>can</em> already play: the launcher is smart enough to find the installed game. But Steam is still pointing at the <strong>installer in your Downloads folder</strong>. If you ever delete or move that file, the shortcut breaks.</p>
+    <p>So in the next steps we point Steam at the real, installed <code>Outlands.exe</code>.</p>
+  </section>
+
+  <!-- ============ STEP 8-9 ============ -->
+  <h2>Part 3: Point Steam at the installed game</h2>
+
+  <section class="step" id="s8">
+    <div class="num">8</div>
+    <h3>Open Steam's <code>compatdata</code> folder</h3>
+    <p>Open your file manager and go to Steam's <code>compatdata</code> folder. Where it is depends on how Steam was installed:</p>
+    <table>
+      <thead><tr><th>System</th><th>Folder</th></tr></thead>
+      <tbody>
+        <tr><td>Linux Mint / Ubuntu (Steam from Software Manager)</td><td><code>~/.steam/debian-installation/steamapps/compatdata</code></td></tr>
+        <tr><td>SteamOS (Steam Machine / Steam Deck)</td><td><code>/home/deck/.local/share/Steam/steamapps/compatdata</code></td></tr>
+        <tr><td>Most other distros</td><td><code>~/.local/share/Steam/steamapps/compatdata</code></td></tr>
+        <tr><td>Steam installed as a Flatpak</td><td><code>~/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/compatdata</code></td></tr>
+      </tbody>
+    </table>
+    <div class="warn">Folders starting with a dot (like <code>.steam</code>) are <strong>hidden</strong>. Press <kbd>Ctrl</kbd> + <kbd>H</kbd> in the file manager to show them. <code>~</code> means your home folder.</div>
+    <div class="tip">Shortcut: in most file managers you can press <kbd>Ctrl</kbd> + <kbd>L</kbd>, paste the path from the table and press <kbd>Enter</kbd>.</div>
+  </section>
+
+  <section class="step" id="s9">
+    <div class="num">9</div>
+    <h3>Find the Outlands folder</h3>
+    <p>You'll see one or more folders with <strong>numbers</strong> for names. Each one is a separate prefix, one per game you've run through Proton. You need the one that contains Outlands.</p>
+    <figure>
+      <img src="img/09-compatdata.webp" alt="The compatdata folder containing several numbered folders, one highlighted" width="1234" height="717" loading="lazy">
+      <figcaption>Non-Steam games get long 10-digit numbers. Your number will be different from the one shown here.</figcaption>
+    </figure>
+    <p>Open the likely candidates and look for this path inside:</p>
+    <p><code>pfx/drive_c/Program Files (x86)/Ultima Online Outlands/Outlands.exe</code></p>
+    <figure>
+      <img src="img/10-game-folder.webp" alt="File manager inside the Ultima Online Outlands folder with Outlands.exe highlighted" width="1240" height="721" loading="lazy">
+      <figcaption>Found it: <code>Outlands.exe</code> inside the prefix.</figcaption>
+    </figure>
+    <details>
+      <summary>Comfortable with the terminal? Find it with one command</summary>
+      <p>Open a terminal and run the command below. It prints the full path to <code>Outlands.exe</code>.</p>
+      <div class="codebox"><pre>find ~ -path '*compatdata*' -name 'Outlands.exe' 2&gt;/dev/null</pre><button class="copy" type="button">Copy</button></div>
+    </details>
+  </section>
+
+  <!-- ============ STEP 10-11 ============ -->
+  <section class="step" id="s10">
+    <div class="num">10</div>
+    <h3>Set the <em>Target</em> (with quotes!)</h3>
+    <p>Back in Steam, open the game's <strong>Properties</strong> again and stay on the <strong>Shortcut</strong> tab. Next to <strong>Target</strong>, click <strong>Browse…</strong>, navigate to the folder you just found and select <code>Outlands.exe</code>.</p>
+    <p>The result should look like this (with <em>your</em> user name and <em>your</em> number):</p>
+    <div class="codebox">
+      <pre><span class="label">Target</span>"/home/my_user/.steam/debian-installation/steamapps/compatdata/2590245060/pfx/drive_c/Program Files (x86)/Ultima Online Outlands/Outlands.exe"</pre>
+      <button class="copy" type="button">Copy</button>
+    </div>
+    <div class="stop"><strong>Make sure the whole path is wrapped in "double quotes".</strong> The path contains spaces (<code>Program Files (x86)</code>, <code>Ultima Online Outlands</code>), and without quotes Steam can't find the game. Add them by hand if Browse didn't.</div>
+  </section>
+
+  <section class="step" id="s11">
+    <div class="num">11</div>
+    <h3>Set <em>Start In</em></h3>
+    <p>Do the same for <strong>Start In</strong>, but pick the <strong>folder</strong> that contains <code>Outlands.exe</code> rather than the file itself. Quotes are <em>not</em> required here.</p>
+    <div class="codebox">
+      <pre><span class="label">Start In</span>/home/my_user/.steam/debian-installation/steamapps/compatdata/2590245060/pfx/drive_c/Program Files (x86)/Ultima Online Outlands/</pre>
+      <button class="copy" type="button">Copy</button>
+    </div>
+    <div class="steam-mock" role="img" aria-label="Illustration of Steam's Shortcut tab with the Target and Start In fields filled in">
+      <div class="t">Shortcut</div>
+      <div class="lbl">Target</div>
+      <div class="row"><div class="field hl"><span class="q">"</span>/home/my_user/.steam/…/compatdata/<mark>2590245060</mark>/pfx/drive_c/Program Files (x86)/Ultima Online Outlands/Outlands.exe<span class="q">"</span></div><div class="btn">Browse…</div></div>
+      <div class="lbl">Start in</div>
+      <div class="row"><div class="field">/home/my_user/.steam/…/compatdata/<mark>2590245060</mark>/pfx/drive_c/Program Files (x86)/Ultima Online Outlands/</div><div class="btn">Browse…</div></div>
+    </div>
+    <p class="mock-cap">Illustration of how the two fields should end up. Note the quotes around Target.</p>
+    <div class="tip">Once this works, you can delete the installer from your Downloads folder.</div>
+  </section>
+
+  <!-- ============ DONE ============ -->
+  <h2 id="done">🎉 You're done!</h2>
+  <p>Launch <strong>UO Outlands</strong> from Steam like any other game. When the launcher opens you can start <strong>multiple game clients</strong> from it as usual, and Razor works too.</p>
+  <figure>
+    <img src="img/00-hero.webp" alt="Outlands launcher, Razor and the game client running together on Linux" width="1660" height="992" loading="lazy">
+  </figure>
+
+  <!-- ============ BONUS ============ -->
+  <h2 id="bonus">Bonus: make it look nice in Steam</h2>
+  <p>Non-Steam games show up with blank artwork. To fix that, grab some images from the <a href="https://uooutlands.com/">UO Outlands homepage</a> and make yourself a banner and cover. Then right-click the game → <strong>Properties…</strong> → <strong>Customization</strong> and pick your images.</p>
+
+  <!-- ============ TROUBLESHOOTING ============ -->
+  <h2 id="trouble">Troubleshooting</h2>
+  <details>
+    <summary>I pressed Play before setting Proton and now it doesn't work</summary>
+    <p>Easiest fix: right-click the entry → <em>Manage</em> → <em>Remove non-Steam game from your library</em>, then start again from <a href="#s2">step 2</a>, setting Proton <em>before</em> pressing Play.</p>
+  </details>
+  <details>
+    <summary>After changing the Target, the game won't start</summary>
+    <p>Nine times out of ten the <strong>quotes are missing</strong> around the Target path (<a href="#s10">step 10</a>). Also check that you picked <code>Outlands.exe</code> and not a folder.</p>
+  </details>
+  <details>
+    <summary>I can't see the <code>.steam</code> folder</summary>
+    <p>It's hidden. Press <kbd>Ctrl</kbd> + <kbd>H</kbd> in your file manager, or type the path straight into the address bar with <kbd>Ctrl</kbd> + <kbd>L</kbd>.</p>
+  </details>
+  <details>
+    <summary>Several numbered folders look the same. Which is mine?</summary>
+    <p>Open each long (10-digit) folder and check for <code>pfx/drive_c/Program Files (x86)/Ultima Online Outlands</code>. Sorting by <em>Date Modified</em> also helps, since the newest one is usually the game you just installed. Or use the terminal command in <a href="#s9">step 9</a>.</p>
+  </details>
+
+</main>
+
+<footer class="wrap">
+  <p>Written by a fellow Outlands player who got tired of answering the same question on Discord. 😄</p>
+  <p>Unofficial community guide, not affiliated with UO Outlands. Ultima Online is a trademark of its respective owners.</p>
+</footer>
+
+<div id="lb" aria-hidden="true"><img alt=""></div>
+
+<script>
+  // Click any screenshot to enlarge it
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(img => {
+    img.addEventListener('click', () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  // Copy buttons (copies the code text, without the small label)
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const pre = btn.parentElement.querySelector('pre').cloneNode(true);
+      pre.querySelectorAll('.label').forEach(l => l.remove());
+      try {
+        await navigator.clipboard.writeText(pre.textContent.trim());
+        btn.textContent = 'Copied!'; btn.classList.add('done');
+      } catch { btn.textContent = 'Select & copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
